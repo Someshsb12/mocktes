@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOIL 2026 – Management Trainee (Geology) Online Mock Test</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --moil-red:#c0001a;
+  --moil-dark:#7a0010;
+  --moil-gold:#f5a623;
+  --moil-light:#fff1f3;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --warning:#f59e0b;
+  --gray:#6b7280;
+  --bg:#f8fafc;
+  --blue:#1a4d8f;
+}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:#1f2937}
+
+/* ===== LOGIN ===== */
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;
+  background:linear-gradient(135deg,#7a0010 0%,#c0001a 60%,#f5a623 100%);padding:20px}
+.login-box{background:#fff;padding:36px;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.3);
+  max-width:520px;width:100%}
+.moil-brand{text-align:center;margin-bottom:22px}
+.moil-brand h1{color:var(--moil-red);font-size:28px;font-weight:700}
+.moil-brand h2{color:var(--moil-dark);font-size:17px;font-weight:600;margin-top:4px}
+.moil-brand p{color:var(--gray);font-size:13px;margin-top:4px}
+
+.exam-table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:13px}
+.exam-table th{background:var(--moil-red);color:white;padding:8px 10px;text-align:left}
+.exam-table td{padding:7px 10px;border-bottom:1px solid #e5e7eb}
+.exam-table tr:nth-child(even) td{background:#fef2f2}
+
+.marking-box{background:#fff8e1;border-left:4px solid var(--moil-gold);padding:13px;
+  border-radius:7px;margin-bottom:18px;font-size:13px;line-height:1.7}
+.marking-box strong{display:block;color:var(--moil-dark);margin-bottom:6px;font-size:14px}
+
+.login-form input{width:100%;padding:13px;margin:9px 0;border:2px solid #e5e7eb;border-radius:8px;
+  font-size:15px;font-family:'IBM Plex Sans',sans-serif;transition:border 0.3s}
+.login-form input:focus{outline:none;border-color:var(--moil-red);box-shadow:0 0 0 3px rgba(192,0,26,0.1)}
+.start-btn{width:100%;padding:15px;background:var(--moil-red);color:#fff;border:none;border-radius:8px;
+  font-size:16px;font-weight:700;cursor:pointer;margin-top:12px;transition:all 0.3s;letter-spacing:0.5px}
+.start-btn:hover{background:var(--moil-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(192,0,26,0.35)}
+.instr{margin-top:16px;font-size:12.5px;color:var(--gray);line-height:1.7}
+.instr ul{margin-left:18px;margin-top:6px}
+
+/* ===== EXAM SCREEN ===== */
+#examScreen{display:none;height:100vh;overflow:hidden}
+
+.exam-header{background:var(--moil-dark);color:#fff;padding:11px 20px;
+  display:flex;justify-content:space-between;align-items:center}
+.header-center{text-align:center;flex:1;font-weight:600;font-size:14px}
+.header-left,.header-right{flex:1}
+.header-right{text-align:right}
+.timer-box{display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,0.2);
+  padding:7px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:17px;
+  font-weight:600;color:#fbbf24}
+.timer-box.warning{background:rgba(220,38,38,0.25);color:#fca5a5;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* SEGMENT TABS */
+.seg-tabs{background:#fff;border-bottom:2px solid #e5e7eb;display:flex;padding:0 20px;gap:4px}
+.seg-tab{padding:13px 26px;border:none;border-bottom:3px solid transparent;background:transparent;
+  font-weight:600;font-size:14px;color:var(--gray);cursor:pointer;transition:all 0.3s}
+.seg-tab:hover{color:var(--moil-red);background:#fef2f2}
+.seg-tab.active{color:var(--moil-red);border-bottom-color:var(--moil-red);background:#fef2f2}
+.seg-tab .bdg{display:inline-block;background:var(--gray);color:#fff;
+  padding:2px 7px;border-radius:12px;font-size:11px;margin-left:7px}
+.seg-tab.active .bdg{background:var(--moil-red)}
+
+/* MAIN */
+.exam-body{display:flex;height:calc(100vh - 108px)}
+.q-panel{flex:3;padding:28px;overflow-y:auto;background:#fff}
+.sidebar{flex:1;background:#f8fafc;border-left:2px solid #e5e7eb;padding:18px;overflow-y:auto}
+
+/* QUESTION */
+.q-meta{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--moil-light)}
+.q-num{font-size:19px;font-weight:700;color:var(--moil-red)}
+.q-tag{padding:4px 12px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;margin-left:10px}
+.tag-gk{background:#0891b2}.tag-re{background:#7c3aed}.tag-en{background:#16a34a}.tag-sub{background:var(--moil-red)}
+.q-marks-badge{background:var(--success);color:#fff;padding:5px 12px;border-radius:6px;font-size:13px;font-weight:600}
+
+.q-text{font-size:16px;line-height:1.85;color:#1f2937;margin-bottom:22px;font-weight:400}
+.q-direction{background:#fffbeb;border-left:4px solid var(--moil-gold);padding:11px 14px;
+  border-radius:6px;margin-bottom:16px;font-size:14px;font-style:italic;color:#78350f}
+
+/* OPTIONS (5 choices like real MOIL) */
+.opts{margin:20px 0}
+.opt{display:flex;align-items:flex-start;padding:14px 16px;margin:10px 0;border:2px solid #e5e7eb;
+  border-radius:8px;cursor:pointer;transition:all 0.25s;background:#fff}
+.opt:hover{border-color:var(--moil-red);background:#fef2f2;transform:translateX(4px)}
+.opt input[type=radio]{width:18px;height:18px;margin-right:14px;margin-top:2px;cursor:pointer;accent-color:var(--moil-red);flex-shrink:0}
+.opt label{cursor:pointer;font-size:15px;line-height:1.6;flex:1;color:#374151}
+.opt.selected{border-color:var(--moil-red);background:#fef2f2;box-shadow:0 3px 12px rgba(192,0,26,0.12)}
+
+/* CONTROLS */
+.ctrl-bar{display:flex;gap:10px;margin-top:30px;padding-top:22px;border-top:2px solid #e5e7eb;flex-wrap:wrap}
+.btn{padding:11px 22px;border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;
+  transition:all 0.3s;font-family:'IBM Plex Sans',sans-serif}
+.btn-save{background:var(--success);color:#fff}
+.btn-save:hover{background:#15803d;transform:translateY(-2px)}
+.btn-clear{background:var(--warning);color:#fff}
+.btn-clear:hover{background:#d97706;transform:translateY(-2px)}
+.btn-review{background:#7c3aed;color:#fff}
+.btn-review:hover{background:#6d28d9;transform:translateY(-2px)}
+.btn-next{background:var(--blue);color:#fff}
+.btn-next:hover{background:#0d2847;transform:translateY(-2px)}
+.btn-submit{background:var(--moil-red);color:#fff;margin-left:auto}
+.btn-submit:hover{background:var(--moil-dark);transform:translateY(-2px)}
+
+/* SIDEBAR */
+.sb-title{font-size:15px;font-weight:700;color:var(--moil-dark);margin-bottom:14px;
+  padding-bottom:9px;border-bottom:2px solid var(--moil-red)}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:22px}
+.pb{aspect-ratio:1;border:2px solid #e5e7eb;border-radius:6px;background:#fff;cursor:pointer;
+  font-weight:700;font-size:12px;transition:all 0.25s}
+.pb:hover{transform:scale(1.12);z-index:10}
+.pb.cur{border:3px solid var(--moil-red);box-shadow:0 0 0 3px rgba(192,0,26,0.2);transform:scale(1.05)}
+.pb.nv{background:#f3f4f6;color:#9ca3af}
+.pb.ans{background:var(--success);color:#fff;border-color:var(--success)}
+.pb.na{background:var(--danger);color:#fff;border-color:var(--danger)}
+.pb.mrk{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.pb.am{background:linear-gradient(135deg,var(--success) 50%,#7c3aed 50%);color:#fff;border-color:#7c3aed}
+
+.legend{background:#fff;padding:14px;border-radius:8px;border:2px solid #e5e7eb;margin-bottom:14px}
+.leg-title{font-size:13px;font-weight:700;color:var(--moil-dark);margin-bottom:10px}
+.leg-item{display:flex;align-items:center;margin:6px 0;font-size:12px}
+.leg-box{width:22px;height:22px;border-radius:4px;margin-right:9px;border:2px solid #e5e7eb}
+
+.stats-box{background:#fff;padding:14px;border-radius:8px;border:2px solid #e5e7eb}
+.stats-box h4{font-size:13px;font-weight:700;color:var(--moil-dark);margin-bottom:10px}
+.stat-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;
+  border-bottom:1px solid #f3f4f6}
+.stat-row:last-child{border-bottom:none}
+
+/* ===== RESULT SCREEN ===== */
+#resultScreen{display:none;padding:28px;max-width:1300px;margin:0 auto;overflow-y:auto;height:100vh}
+.res-header{background:linear-gradient(135deg,#7a0010,#c0001a);color:#fff;padding:36px;
+  border-radius:12px;text-align:center;margin-bottom:26px;box-shadow:0 10px 40px rgba(192,0,26,0.3)}
+.res-header h1{font-size:30px;margin-bottom:8px}
+.res-header p{font-size:16px;opacity:0.9}
+
+.res-section{background:#fff;padding:26px;border-radius:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.07);margin-bottom:24px}
+.res-section h2{color:var(--moil-dark);font-size:22px;margin-bottom:20px;
+  border-bottom:3px solid var(--moil-red);padding-bottom:12px}
+
+.score-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:24px}
+.sc-card{background:linear-gradient(135deg,#fef2f2,#fff);padding:22px;border-radius:10px;
+  text-align:center;border:2px solid var(--moil-red);transition:all 0.3s}
+.sc-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(192,0,26,0.2)}
+.sc-card h3{color:var(--moil-red);font-size:13px;font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.sc-card .val{font-size:30px;font-weight:700;color:var(--moil-dark)}
+
+.seg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.seg-card{background:var(--bg);padding:18px;border-radius:8px;border-left:4px solid var(--moil-red)}
+.seg-card h4{color:var(--moil-red);font-size:14px;margin-bottom:10px}
+.seg-detail{display:flex;justify-content:space-between;padding:4px 0;font-size:13px}
+
+/* ANSWER KEY */
+.ak-section{margin-bottom:36px}
+.ak-section h3{background:var(--moil-red);color:#fff;padding:11px 18px;border-radius:7px;
+  margin-bottom:18px;font-size:17px}
+.ak-item{padding:18px;margin:12px 0;border-radius:8px;border-left:5px solid #e5e7eb;
+  background:var(--bg);transition:all 0.3s}
+.ak-item:hover{box-shadow:0 4px 16px rgba(0,0,0,0.08);transform:translateX(3px)}
+.ak-item.correct{background:#f0fdf4;border-left-color:var(--success)}
+.ak-item.incorrect{background:#fef2f2;border-left-color:var(--danger)}
+.ak-item.skipped{background:#fefce8;border-left-color:var(--warning)}
+.ak-hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ak-status{font-size:22px}
+.ak-qnum{font-weight:700;color:var(--moil-dark);font-size:15px}
+.ak-type{padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700;color:#fff}
+.ak-marks{background:var(--moil-red);color:#fff;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700}
+.ak-q{font-size:14px;line-height:1.7;color:#374151;margin-bottom:12px}
+.ak-ans-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.ak-box{padding:11px;border-radius:6px;font-size:13px}
+.ak-yours{background:#fff;border:2px solid #e5e7eb}
+.ak-correct{background:#dcfce7;border:2px solid var(--success);font-weight:600}
+
+.restart-btn{display:block;margin:26px auto;padding:15px 40px;background:var(--moil-red);
+  color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.3s}
+.restart-btn:hover{background:var(--moil-dark);transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(192,0,26,0.3)}
+
+@media(max-width:900px){
+  .exam-body{flex-direction:column}
+  .sidebar{border-left:none;border-top:2px solid #e5e7eb}
+  .palette{grid-template-columns:repeat(10,1fr)}
+  .seg-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .seg-tabs{overflow-x:auto}
+  .seg-tab{padding:11px 16px;font-size:12px}
+  .score-cards{grid-template-columns:1fr}
+  .seg-grid{grid-template-columns:1fr}
+  .ak-ans-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginScreen">
+ <div class="login-box">
+  <div class="moil-brand">
+   <h1>MOIL LIMITED</h1>
+   <h2>Management Trainee (Geology) – 2026</h2>
+   <p>Organized by IBPS | A Government of India Enterprise</p>
+  </div>
+
+  <table class="exam-table">
+   <tr>
+    <th>Segment</th><th>Section</th><th>Qs</th><th>Marks</th><th>Duration</th>
+   </tr>
+   <tr><td rowspan="3">Segment I</td><td>General Knowledge</td><td>10</td><td>10</td><td rowspan="4">90 Min</td></tr>
+   <tr><td>Reasoning</td><td>10</td><td>10</td></tr>
+   <tr><td>General English</td><td>10</td><td>10</td></tr>
+   <tr><td>Segment II</td><td>Subject Knowledge (Geology)</td><td>55</td><td>55</td></tr>
+   <tr><td colspan="2"><strong>TOTAL</strong></td><td><strong>85</strong></td><td><strong>85</strong></td></tr>
+  </table>
+
+  <div class="marking-box">
+   <strong>📌 Marking Scheme (Official MOIL / IBPS Pattern)</strong>
+   • Each correct answer: <strong>+1 mark</strong><br>
+   • Each wrong answer: <strong>−¼ mark (−0.25) penalty</strong><br>
+   • Unanswered / skipped: <strong>0 marks</strong><br>
+   • All questions have <strong>5 options (a–e)</strong>, only one correct<br>
+   • Qualifying: 50% (UR/EWS) | 40% (SC/ST/PwD/OBC) per segment
+  </div>
+
+  <form class="login-form" onsubmit="return false">
+   <input type="text" id="username" placeholder="Enter your Full Name" required>
+   <input type="password" id="password" placeholder="Enter Password / Roll Number" required>
+   <button type="button" class="start-btn" id="startBtn">▶ START EXAMINATION</button>
+  </form>
+
+  <div class="instr">
+   <strong>Instructions:</strong>
+   <ul>
+    <li>Navigate freely between all 85 questions anytime</li>
+    <li>Click <em>Save & Next</em> to record answer; unanswered = no marks</li>
+    <li>Negative marking: –¼ for every wrong answer</li>
+    <li>Special focus on Manganese, Remote Sensing, Mining &amp; Exploration</li>
+    <li>Exam auto-submits when 90 minutes expire</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ EXAM SCREEN ============ -->
+<div id="examScreen">
+ <div class="exam-header">
+  <div class="header-left">Candidate: <strong id="candName"></strong></div>
+  <div class="header-center">MOIL 2026 – Management Trainee (Geology) Online Examination</div>
+  <div class="header-right"><span class="timer-box" id="timer">⏱ 90:00</span></div>
+ </div>
+
+ <div class="seg-tabs">
+  <button class="seg-tab active" data-seg="GK">General Knowledge <span class="bdg">10</span></button>
+  <button class="seg-tab" data-seg="RE">Reasoning <span class="bdg">10</span></button>
+  <button class="seg-tab" data-seg="EN">English <span class="bdg">10</span></button>
+  <button class="seg-tab" data-seg="GEO">Subject Knowledge <span class="bdg">55</span></button>
+ </div>
+
+ <div class="exam-body">
+  <div class="q-panel">
+   <div class="q-meta">
+    <div>
+     <span class="q-num" id="qNum">Q.1</span>
+     <span class="q-tag" id="qTag">GK</span>
+    </div>
+    <span class="q-marks-badge" id="qMark">+1 Mark</span>
+   </div>
+   <div id="qDir"></div>
+   <div class="q-text" id="qText"></div>
+   <div class="opts" id="qOpts"></div>
+   <div class="ctrl-bar">
+    <button class="btn btn-save" id="saveBtn">Save & Next</button>
+    <button class="btn btn-clear" id="clearBtn">Clear Response</button>
+    <button class="btn btn-review" id="reviewBtn">Mark for Review & Next</button>
+    <button class="btn btn-next" id="nextBtn">Next Question</button>
+    <button class="btn btn-submit" id="submitBtn">SUBMIT TEST</button>
+   </div>
+  </div>
+
+  <div class="sidebar">
+   <div class="sb-title">Question Palette</div>
+   <div class="palette" id="palette"></div>
+
+   <div class="legend">
+    <div class="leg-title">Status Legend</div>
+    <div class="leg-item"><div class="leg-box nv"></div>Not Visited</div>
+    <div class="leg-item"><div class="leg-box ans"></div>Answered</div>
+    <div class="leg-item"><div class="leg-box na"></div>Not Answered</div>
+    <div class="leg-item"><div class="leg-box mrk"></div>Marked for Review</div>
+    <div class="leg-item"><div class="leg-box am"></div>Answered & Marked</div>
+   </div>
+
+   <div class="stats-box">
+    <h4>Section Stats</h4>
+    <div class="stat-row"><span>Answered:</span><strong id="stAns">0</strong></div>
+    <div class="stat-row"><span>Not Answered:</span><strong id="stNA">0</strong></div>
+    <div class="stat-row"><span>Marked:</span><strong id="stMrk">0</strong></div>
+    <div class="stat-row"><span>Not Visited:</span><strong id="stNV">0</strong></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ RESULT SCREEN ============ -->
+<div id="resultScreen">
+ <div class="res-header">
+  <h1>MOIL 2026 – Mock Test Results</h1>
+  <p>Management Trainee (Geology) | Candidate: <span id="resName"></span></p>
+ </div>
+
+ <div class="res-section">
+  <h2>Overall Performance</h2>
+  <div class="score-cards" id="scoreCards"></div>
+  <h2 style="margin-top:20px">Segment-wise Breakdown</h2>
+  <div class="seg-grid" id="segGrid"></div>
+ </div>
+
+ <div class="res-section">
+  <h2>Detailed Answer Key & Explanations</h2>
+  <div id="akContent"></div>
+ </div>
+ <button class="restart-btn" onclick="location.reload()">Take New Mock Test</button>
+</div>
+
+<script>
+// ============================================================
+//  MOIL 2026 GEOLOGY – COMPLETE QUESTION BANK
+//  Format: {q, opts[5], ans(0-4 index), seg, marks:1}
+// ============================================================
+const QB = {
+
+/* -------- GENERAL KNOWLEDGE (10 Qs) -------- */
+GK:[
+ {q:"Q.1 MOIL Limited is primarily engaged in mining of which mineral?",
+  opts:["Iron ore","Bauxite","Manganese ore","Copper","Chromite"],ans:2,
+  dir:""},
+
+ {q:"Q.2 MOIL was formerly known as:",
+  opts:["National Manganese Corporation","Manganese Ore (India) Limited","Manganese Mining Corp of India","Indian Manganese Development Ltd","Central Manganese Corporation"],ans:1,
+  dir:""},
+
+ {q:"Q.3 Which film won Best Picture at the 97th Academy Awards (Oscars 2025)?",
+  opts:["Oppenheimer","Poor Things","Anora","Dune: Part Two","Killers of the Flower Moon"],ans:2,
+  dir:""},
+
+ {q:"Q.4 MOIL Limited operates its manganese mines primarily in which two states of India?",
+  opts:["Rajasthan and Gujarat","Maharashtra and Madhya Pradesh","Odisha and Jharkhand","Karnataka and Andhra Pradesh","Chhattisgarh and Bihar"],ans:1,
+  dir:""},
+
+ {q:"Q.5 Which of the following is the nodal ministry that oversees MOIL Limited?",
+  opts:["Ministry of Petroleum & Natural Gas","Ministry of Mines","Ministry of Steel","Ministry of Finance","Ministry of Commerce"],ans:2,
+  dir:""},
+
+ {q:"Q.6 The United Nations Framework Convention on Climate Change (UNFCCC) COP29 was held in 2024 in which city?",
+  opts:["Dubai","Sharm el-Sheikh","Baku","Glasgow","Paris"],ans:2,
+  dir:""},
+
+ {q:"Q.7 Which index is used to measure multidimensional poverty across countries, published annually by UNDP?",
+  opts:["Human Development Index","Gender Inequality Index","Global Hunger Index","Multidimensional Poverty Index","Inclusive Wealth Index"],ans:3,
+  dir:""},
+
+ {q:"Q.8 India's first indigenously developed quantum computer was launched by which institution in 2023?",
+  opts:["IIT Delhi","ISRO","IISc Bangalore","C-DAC","DRDO"],ans:2,
+  dir:""},
+
+ {q:"Q.9 Which Article of the Indian Constitution abolishes 'untouchability'?",
+  opts:["Article 14","Article 17","Article 19","Article 21","Article 46"],ans:1,
+  dir:""},
+
+ {q:"Q.10 Pradhan Mantri Khanij Kshetra Kalyan Yojana (PMKKKY) is related to which sector?",
+  opts:["Agriculture","Mining-affected communities","Coastal fisheries","Hill area development","Industrial corridors"],ans:1,
+  dir:""},
+],
+
+/* -------- REASONING (10 Qs) -------- */
+RE:[
+ {q:"Q.11 If BRAVE is coded as 2-18-1-22-5, how is BAD coded?",
+  opts:["2-1-3","2-1-4","3-1-4","2-2-4","1-1-4"],ans:1,
+  dir:"Directions: Coding-Decoding"},
+
+ {q:"Q.12 Some leaders are dishonest. Satyapriya is a leader. Which inference definitely follows?",
+  opts:["Satyapriya is honest","Satyapriya is dishonest","Some leaders are honest","Leaders are generally dishonest","Satyapriya is sometimes dishonest"],ans:2,
+  dir:"Directions (Q.12): Syllogism – Choose the inference that definitely follows."},
+
+ {q:"Q.13 In a row of girls, Seeta is 10th from the left and Lina is 9th from the right. They interchange seats; Seeta becomes 15th from left. How many girls are in the row?",
+  opts:["16","18","23","22","19"],ans:2,
+  dir:"Directions: Ranking / Seating"},
+
+ {q:"Q.14 If the letters of DEPRESSION are rearranged so that 1st-2nd, 3rd-4th, 5th-6th, 7th-8th letters interchange, what is the 7th letter from the right?",
+  opts:["R","O","S","I","P"],ans:0,
+  dir:"Directions (Q.14): Letter rearrangement"},
+
+ {q:"Q.15 A is the father of B. B is the sister of C. D is the husband of A. How is D related to C?",
+  opts:["Father","Mother","Grandfather","Uncle","Brother"],ans:1,
+  dir:"Directions: Blood Relations"},
+
+ {q:"Q.16 In a certain code, 'mine is deep' = '4 7 2', 'deep rock formation' = '2 9 6', 'formation is good' = '6 7 5'. What is the code for 'rock'?",
+  opts:["4","9","6","7","2"],ans:1,
+  dir:"Directions: Data Sufficiency / Coding"},
+
+ {q:"Q.17 Pointing to a man in a photograph, a woman says, 'His mother's only daughter is my mother.' How is the woman related to the man?",
+  opts:["Aunt","Sister","Niece","Daughter","Mother"],ans:2,
+  dir:"Directions: Blood Relations"},
+
+ {q:"Q.18 In the alphabet A–Z, if A takes the place of Z, B takes the place of Y and so on, what is the 13th letter from the right in the new arrangement?",
+  opts:["M","N","O","L","P"],ans:1,
+  dir:"Directions: Alphabet Repositioning"},
+
+ {q:"Q.19 Statement: All ores are minerals. Some minerals are rocks. Conclusion I: Some ores are rocks. Conclusion II: All rocks are minerals. Which is correct?",
+  opts:["Only I follows","Only II follows","Both follow","Neither follows","Either I or II follows"],ans:3,
+  dir:"Directions: Syllogism"},
+
+ {q:"Q.20 A series: 2, 6, 12, 20, 30, ___. What comes next?",
+  opts:["40","42","44","46","48"],ans:1,
+  dir:"Directions: Number Series"},
+],
+
+/* -------- GENERAL ENGLISH (10 Qs) -------- */
+EN:[
+ {q:"Q.21 The team (A) / are planning (B) / to launch the new course (C) / next month (D). Identify the error.",
+  opts:["A","B","C","D","No error"],ans:4,
+  dir:"Directions (Q.21–Q.22): Each sentence has four parts A, B, C, D. Identify the part with an error. Choose (e) if no error."},
+
+ {q:"Q.22 Each of the students (A) / were given (B) / a separate answer sheet (C) / before the test began (D).",
+  opts:["A","B","C","D","No error"],ans:1,
+  dir:""},
+
+ {q:"Q.23 Choose the word MOST SIMILAR in meaning to: PHILANTHROPY",
+  opts:["Greed for wealth","Love for mankind","Political ambition","Desire for power","Social prestige"],ans:1,
+  dir:"Directions (Q.23–Q.24): Choose the synonym."},
+
+ {q:"Q.24 Choose the word MOST SIMILAR in meaning to: ASTUTE",
+  opts:["Perceptive","Inattentive","Stubborn","Elegant","Exorbitant"],ans:0,
+  dir:""},
+
+ {q:"Q.25 The regaining of freedom / as we well know has given rise (for) / many dormant issues / and conflicts. Identify the error.",
+  opts:["Part 1","'for' – should be 'to'","Part 3","Part 4","No error"],ans:1,
+  dir:"Directions (Q.25): Identify the grammatical error."},
+
+ {q:"Q.26 Choose the ANTONYM of: LIVELY",
+  opts:["Simple","Weak","Dull","Angry","Active"],ans:2,
+  dir:"Directions (Q.26–Q.27): Choose the antonym."},
+
+ {q:"Q.27 Choose the ANTONYM of: INADVERTENT",
+  opts:["Adequate","Available","Sluggish","Negligent","Intentional"],ans:4,
+  dir:""},
+
+ {q:"Q.28 'He wants me to look ________ his garden during his absence.' Fill in the correct preposition.",
+  opts:["at","over","after","into","from"],ans:2,
+  dir:"Directions (Q.28): Fill in the blank with the correct word."},
+
+ {q:"Q.29 The non-profit agency bought office supplies using a tax ________ number.",
+  opts:["Liability","Exempt","Information","Accountability","Identification"],ans:4,
+  dir:"Directions (Q.29): Fill in the blank meaningfully."},
+
+ {q:"Q.30 Choose the word NEAREST IN MEANING to: LETHAL",
+  opts:["Light","Dangerous","Deadly","Cruel","Thoughtless"],ans:2,
+  dir:"Directions (Q.30): Choose the synonym."},
+],
+
+/* -------- SUBJECT KNOWLEDGE – GEOLOGY (55 Qs) -------- */
+GEO:[
+ // --- Manganese & MOIL-specific (High Priority) ---
+ {q:"Q.31 Which manganese ore type is characteristically associated with supergene enrichment under tropical weathering conditions?",
+  opts:["Hydrothermal vein-type pyrolusite","Sedimentary manganiferous shale","Residual lateritic manganese ore","Metamorphic spessartite-bearing ore","Magmatic ilmenite–manganese association"],ans:2,
+  dir:""},
+
+ {q:"Q.32 The primary ore mineral of manganese used in steel manufacturing is:",
+  opts:["Rhodochrosite","Manganite","Pyrolusite","Hausmannite","Spessartite"],ans:2,
+  dir:""},
+
+ {q:"Q.33 MOIL's Balaghat Mine (Madhya Pradesh) is known for which type of manganese ore deposit?",
+  opts:["Sedimentary-exhalative (SEDEX)","Lateritic residual deposit","Metamorphosed sedimentary (gondite-type)","Magmatic segregation","Hydrothermal replacement"],ans:2,
+  dir:""},
+
+ {q:"Q.34 Gondite is a metamorphic rock that serves as host for manganese ore. It is primarily composed of:",
+  opts:["Pyrolusite + Quartz","Spessartite garnet + Quartz","Rhodochrosite + Calcite","Braunite + Bixbyite","Hausmannite + Pyrolusite"],ans:1,
+  dir:""},
+
+ {q:"Q.35 The Mn content required for manganese ore to be classified as 'high-grade' for industrial use is generally:",
+  opts:["Above 20% Mn","Above 30% Mn","Above 40% Mn","Above 50% Mn","Above 60% Mn"],ans:2,
+  dir:""},
+
+ // --- Economic Geology & Mining ---
+ {q:"Q.36 According to the UNFC classification system, which code correctly represents an Inferred Mineral Resource?",
+  opts:["331","332","333","334","223"],ans:2,
+  dir:""},
+
+ {q:"Q.37 Which mining method is most suitable for a steeply dipping narrow ore vein requiring selective extraction and good wall rock control?",
+  opts:["Longwall mining","Open-pit mining","Cut-and-fill stoping","Room-and-pillar mining","Dredge mining"],ans:2,
+  dir:""},
+
+ {q:"Q.38 In geochemical exploration for gold mineralization, which set of elements are most commonly used as pathfinder elements?",
+  opts:["Ni – Cr – Co","Cu – Mo – W","As – Sb – Hg","Pb – Zn – Ba","Fe – Mn – Ti"],ans:2,
+  dir:""},
+
+ {q:"Q.39 The grade-tonnage relationship in ore deposits follows which general mathematical relationship?",
+  opts:["Linear (direct proportion)","Inverse (higher grade = lower tonnage)","Exponential increase","Logarithmic","No relationship exists"],ans:1,
+  dir:""},
+
+ {q:"Q.40 Which exploration method uses induced radioactive decay to detect heavy metals in boreholes?",
+  opts:["SP log","Gamma-ray log","Neutron activation analysis","Resistivity log","IP survey"],ans:2,
+  dir:""},
+
+ // --- Remote Sensing & GIS (High Priority) ---
+ {q:"Q.41 NDVI (Normalized Difference Vegetation Index) is calculated using which bands of a multispectral image?",
+  opts:["Blue and Red","Green and Red","Red and Near-Infrared","Near-Infrared and SWIR","SWIR and Thermal"],ans:2,
+  dir:""},
+
+ {q:"Q.42 In remote sensing, the spatial resolution of Cartosat-3 satellite is approximately:",
+  opts:["30 m","10 m","5 m","0.25 m","1 m"],ans:3,
+  dir:""},
+
+ {q:"Q.43 Which type of remote sensing is most effective for lithological mapping in arid terrain?",
+  opts:["Microwave (SAR)","Thermal infrared","Hyperspectral","Visible band only","Passive microwave"],ans:2,
+  dir:""},
+
+ {q:"Q.44 In a satellite image with 8-bit radiometric resolution, the total number of digital number (DN) values possible is:",
+  opts:["128","256","512","1024","2048"],ans:1,
+  dir:""},
+
+ {q:"Q.45 GIS topology rules ensure which property of spatial data?",
+  opts:["Color rendering accuracy","Spatial relationships (adjacency, connectivity, containment)","Projection consistency","Temporal attribute storage","Raster resampling accuracy"],ans:1,
+  dir:""},
+
+ // --- Mineralogy & Crystallography ---
+ {q:"Q.46 Which mineral shows polysynthetic twinning as a diagnostic optical property in thin section?",
+  opts:["Orthoclase","Quartz","Plagioclase feldspar","Olivine","Augite"],ans:2,
+  dir:""},
+
+ {q:"Q.47 The crystal system having axes a₁ = a₂ ≠ c and all interaxial angles = 90° is:",
+  opts:["Hexagonal","Tetragonal","Orthorhombic","Monoclinic","Triclinic"],ans:1,
+  dir:""},
+
+ {q:"Q.48 Which mineral group does braunite belong to, and what is its significance in manganese deposits?",
+  opts:["Oxide; primary high-T manganese mineral","Carbonate; low-T sedimentary mineral","Silicate; indicator of metamorphic grade","Sulfide; hydrothermal indicator","Phosphate; supergene enrichment marker"],ans:0,
+  dir:""},
+
+ {q:"Q.49 The property of a mineral that describes the color of its powder is called:",
+  opts:["Luster","Cleavage","Streak","Habit","Fluorescence"],ans:2,
+  dir:""},
+
+ {q:"Q.50 Sillimanite, kyanite, and andalusite are polymorphs of Al₂SiO₅. Which one forms at the highest pressure?",
+  opts:["Sillimanite","Andalusite","Kyanite","All stable at same P","Depends only on temperature"],ans:2,
+  dir:""},
+
+ // --- Petrology ---
+ {q:"Q.51 The index mineral kyanite is most diagnostic of which metamorphic condition?",
+  opts:["Low pressure–high temperature (LP–HT)","High pressure–low temperature (HP–LT)","High pressure–ultra-high temperature","Very low-grade burial metamorphism","Contact metamorphism at shallow depth"],ans:1,
+  dir:""},
+
+ {q:"Q.52 In Bowen's reaction series, the continuous reaction series involves which mineral group?",
+  opts:["Olivine group","Pyroxene group","Feldspar (plagioclase solid solution)","Amphibole group","Mica group"],ans:2,
+  dir:""},
+
+ {q:"Q.53 Komatiites are characterized by which diagnostic texture formed by rapid crystallization of olivine?",
+  opts:["Granitic","Ophitic","Spinifex","Porphyritic","Granoblastic"],ans:2,
+  dir:""},
+
+ {q:"Q.54 Which metamorphic rock is the direct product of high-grade metamorphism of pelitic (aluminous) sediments?",
+  opts:["Slate","Phyllite","Schist","Gneiss","Granulite"],ans:3,
+  dir:""},
+
+ {q:"Q.55 The Deccan Traps in India represent which igneous province type?",
+  opts:["Calc-alkaline volcanic arc","Flood basalt / Large Igneous Province (LIP)","Rift-related alkaline volcanism","Subduction-related andesites","Intraplate kimberlites"],ans:1,
+  dir:""},
+
+ // --- Structural Geology ---
+ {q:"Q.56 In structural geology, the angle between the strike direction and the true dip direction is always:",
+  opts:["0°","45°","60°","90°","Variable"],ans:3,
+  dir:""},
+
+ {q:"Q.57 A recumbent fold is defined as a fold whose axial plane is:",
+  opts:["Vertical","Inclined at 45°","Horizontal or subhorizontal","Curved","Perpendicular to bedding"],ans:2,
+  dir:""},
+
+ {q:"Q.58 Which type of fault results in the hanging wall moving upward relative to the footwall with a fault dip <45°?",
+  opts:["Normal fault","Strike-slip fault","Reverse fault","Thrust fault","Oblique-slip fault"],ans:3,
+  dir:""},
+
+ {q:"Q.59 Boudinage structures in metamorphic rocks indicate:",
+  opts:["Compressional deformation","Extensional deformation along the layering","Strike-slip shearing","Diapirism","Fold interference"],ans:1,
+  dir:""},
+
+ {q:"Q.60 The Mohorovičić discontinuity (Moho) is the boundary between:",
+  opts:["Upper and lower crust","Crust and mantle","Lithosphere and asthenosphere","Outer and inner core","Mantle and outer core"],ans:1,
+  dir:""},
+
+ // --- Stratigraphy & Palaeontology ---
+ {q:"Q.61 Glossopteris flora is characteristic of which Gondwana period and is used as a key index fossil for:",
+  opts:["Permian Gondwana sediments","Cambrian marine succession","Jurassic reef limestones","Precambrian stromatolites","Cretaceous chalk deposits"],ans:0,
+  dir:""},
+
+ {q:"Q.62 The Permian-Triassic boundary is associated with:",
+  opts:["First appearance of dinosaurs","The greatest mass extinction in Earth history","First vascular land plants","K-Pg meteorite impact","First appearance of mammals"],ans:1,
+  dir:""},
+
+ {q:"Q.63 According to the principle of original horizontality, sedimentary strata are deposited approximately:",
+  opts:["At 45° to the horizontal","Vertically","Horizontally or subhorizontally","Along fault planes","At the angle of repose"],ans:2,
+  dir:""},
+
+ {q:"Q.64 Trilobites are used as index fossils for which era?",
+  opts:["Cenozoic","Mesozoic","Paleozoic","Precambrian","Archean"],ans:2,
+  dir:""},
+
+ {q:"Q.65 The Vindhyan Supergroup of India is classified under which eon?",
+  opts:["Archean","Paleoproterozoic","Mesoproterozoic–Neoproterozoic","Early Cambrian","Permian"],ans:2,
+  dir:""},
+
+ // --- Geophysics ---
+ {q:"Q.66 Which geophysical method is most effective for mapping subsurface iron ore deposits using their magnetic susceptibility contrast?",
+  opts:["Seismic refraction","Gravity survey","Magnetic survey","Electrical resistivity","Ground penetrating radar"],ans:2,
+  dir:""},
+
+ {q:"Q.67 In seismic exploration, P-waves travel fastest through which medium?",
+  opts:["Air","Water","Loose sand","Crystalline basement rock","Clay"],ans:3,
+  dir:""},
+
+ {q:"Q.68 The self-potential (SP) method in exploration geophysics measures:",
+  opts:["Induced electromagnetic fields","Naturally occurring electric potential differences","Artificial current injection response","Gravity gradient","Magnetic field intensity"],ans:1,
+  dir:""},
+
+ {q:"Q.69 Bouguer anomaly in gravity surveys corrects for which effects?",
+  opts:["Only latitude variation","Free-air effect + terrain correction + slab correction","Magnetic field variation","Tidal effects only","Temperature gradient"],ans:1,
+  dir:""},
+
+ {q:"Q.70 Which log is used to measure formation radioactivity and helps identify shale content in boreholes?",
+  opts:["SP log","Caliper log","Gamma-ray log","Resistivity log","Density log"],ans:2,
+  dir:""},
+
+ // --- Geochemistry ---
+ {q:"Q.71 A geochemical anomaly is defined as:",
+  opts:["Any element concentration above detection limit","Concentration significantly above background by >2σ or threshold value","Maximum possible concentration in crustal rocks","Concentration equal to the Clarke value","Any value measured during sampling"],ans:1,
+  dir:""},
+
+ {q:"Q.72 During geochemical exploration, stream sediment surveys are effective because sediments integrate geochemical signals from:",
+  opts:["A single outcrop point","The entire upstream catchment basin","Only the river channel itself","Deep crustal sources","The local soil horizon only"],ans:1,
+  dir:""},
+
+ {q:"Q.73 The Clarke value of Mn (manganese) in the Earth's crust is approximately:",
+  opts:["0.01%","0.095%","0.5%","1.0%","5.0%"],ans:1,
+  dir:""},
+
+ {q:"Q.74 REE (Rare Earth Elements) are characterized by:",
+  opts:["Highly variable ionic radii and multiple valence states","Similar ionic radii (lanthanide contraction) and dominantly +3 valence","Very low crustal abundance (<1 ppb)","High solubility in oxidizing groundwater","Incompatibility with silicate minerals"],ans:1,
+  dir:""},
+
+ // --- Hydrogeology ---
+ {q:"Q.75 Darcy's law states that groundwater discharge Q = KiA, where 'i' represents:",
+  opts:["Porosity","Hydraulic conductivity","Hydraulic gradient","Storativity","Transmissivity"],ans:2,
+  dir:""},
+
+ {q:"Q.76 An artesian well flows at the surface without pumping because:",
+  opts:["The aquifer has extremely high permeability","The piezometric (potentiometric) surface is above the ground surface","The water table is at surface","Capillary action drives water upward","The aquifer is unconfined"],ans:1,
+  dir:""},
+
+ {q:"Q.77 The specific yield of an aquifer is the volume of water released per unit volume of aquifer by:",
+  opts:["Compression of the aquifer matrix","Drainage under gravity","Diffusion","Capillary rise","Osmotic pressure"],ans:1,
+  dir:""},
+
+ // --- Engineering Geology ---
+ {q:"Q.78 The Rock Quality Designation (RQD) is calculated from core drilling as:",
+  opts:["(Total core recovered / Total drill run) × 100","(Sum of intact core pieces >10 cm / Total drill run) × 100","(Number of joints × joint spacing)","(Intact core length / Core diameter)","(UCS / tensile strength)"],ans:1,
+  dir:""},
+
+ {q:"Q.79 For a hillslope in dry conditions, the Factor of Safety (FOS) is defined as:",
+  opts:["Driving force / Resisting force","Resisting force / Driving force","Cohesion / Normal stress","Shear strength / Applied load","Weight × sin θ / Cohesion"],ans:1,
+  dir:""},
+
+ {q:"Q.80 The Schmidt Hammer (rebound hammer) test is used to estimate which rock property in the field?",
+  opts:["Tensile strength","Porosity","Uniaxial Compressive Strength (UCS)","Permeability","Density"],ans:2,
+  dir:""},
+
+ // --- Physical Geology & Geomorphology ---
+ {q:"Q.81 Helical (corkscrew) flow that controls bank erosion and deposition is characteristic of which river type?",
+  opts:["Braided rivers","Straight rivers","Meandering rivers","Bedrock channels","Ephemeral streams"],ans:2,
+  dir:""},
+
+ {q:"Q.82 A drainage pattern where streams radiate outward from a central high point (like a volcanic cone) is called:",
+  opts:["Trellis","Dendrite","Radial","Centripetal","Rectangular"],ans:2,
+  dir:""},
+
+ {q:"Q.83 Which sedimentary structure is used to identify the 'way-up' (younging direction) in deformed sequences?",
+  opts:["Ripple marks","Mud cracks","Cross-bedding","Graded bedding","Flute casts"],ans:3,
+  dir:""},
+
+ {q:"Q.84 The weathering process by which feldspars are altered to clay minerals is known as:",
+  opts:["Oxidation","Carbonation","Hydrolysis","Hydration","Chelation"],ans:2,
+  dir:""},
+
+ // --- Ore Genesis ---
+ {q:"Q.85 Skarn deposits are formed by:",
+  opts:["Magmatic segregation","Hydrothermal metasomatism at igneous–carbonate contacts","Sedimentary exhalation","Supergene enrichment","Residual concentration"],ans:1,
+  dir:""}
+]
+};
+
+// ================================================================
+//  STATE
+// ================================================================
+let currentSeg = 'GK';
+let currentIdx = 0;
+let answers  = {}; // qId → option index (0-4) or null
+let marked   = {};
+let visited  = {};
+let timeLeft = 90 * 60; // 90 minutes
+let timerInt = null;
+let userName = '';
+
+['GK','RE','EN','GEO'].forEach(seg => {
+  QB[seg].forEach((_,i) => {
+    const id = `${seg}-${i}`;
+    answers[id]  = null;
+    marked[id]   = false;
+    visited[id]  = false;
+  });
+});
+
+// ================================================================
+//  START
+// ================================================================
+document.getElementById('startBtn').addEventListener('click', () => {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value.trim();
+  if (!u || !p) { alert('Please enter your name and password.'); return; }
+  userName = u;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('examScreen').style.display  = 'block';
+  document.getElementById('candName').innerText = u;
+  buildPalette(); loadQ(); startTimer(); bindButtons();
+});
+
+function bindButtons() {
+  document.getElementById('saveBtn').addEventListener('click', saveAndNext);
+  document.getElementById('clearBtn').addEventListener('click', clearResp);
+  document.getElementById('reviewBtn').addEventListener('click', markAndNext);
+  document.getElementById('nextBtn').addEventListener('click', goNext);
+  document.getElementById('submitBtn').addEventListener('click', confirmSubmit);
+  document.querySelectorAll('.seg-tab').forEach(t =>
+    t.addEventListener('click', () => switchSeg(t.dataset.seg)));
+}
+
+// ================================================================
+//  TIMER
+// ================================================================
+function startTimer() {
+  renderTimer();
+  timerInt = setInterval(() => {
+    if (timeLeft <= 0) { clearInterval(timerInt); autoSubmit(); return; }
+    timeLeft--;
+    renderTimer();
+    if (timeLeft === 300) alert('⚠️ Only 5 minutes remaining!');
+  }, 1000);
+}
+function renderTimer() {
+  const m = Math.floor(timeLeft/60), s = timeLeft%60;
+  const el = document.getElementById('timer');
+  el.innerText = `⏱ ${m}:${s.toString().padStart(2,'0')}`;
+  el.className = timeLeft<=300 ? 'timer-box warning' : 'timer-box';
+}
+
+// ================================================================
+//  SECTION SWITCH
+// ================================================================
+function switchSeg(seg) {
+  currentSeg = seg; currentIdx = 0;
+  document.querySelectorAll('.seg-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.seg === seg);
+  });
+  buildPalette(); loadQ();
+}
+
+// ================================================================
+//  PALETTE
+// ================================================================
+function buildPalette() {
+  const pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QB[currentSeg].forEach((_,i) => {
+    const b = document.createElement('button');
+    b.innerText = i+1; b.className='pb';
+    b.addEventListener('click', () => { currentIdx=i; loadQ(); });
+    pal.appendChild(b);
+  });
+  refreshPalette();
+}
+
+function refreshPalette() {
+  document.querySelectorAll('.palette .pb').forEach((b,i) => {
+    const id = `${currentSeg}-${i}`;
+    b.className = 'pb';
+    if (i === currentIdx) b.classList.add('cur');
+    if (!visited[id])               b.classList.add('nv');
+    else if (answers[id]!==null && marked[id]) b.classList.add('am');
+    else if (answers[id]!==null)    b.classList.add('ans');
+    else if (marked[id])            b.classList.add('mrk');
+    else                            b.classList.add('na');
+  });
+  refreshStats();
+}
+
+function refreshStats() {
+  const qs = QB[currentSeg];
+  let a=0,na=0,m=0,nv=0;
+  qs.forEach((_,i) => {
+    const id=`${currentSeg}-${i}`;
+    if (!visited[id]) nv++;
+    else if (answers[id]!==null) { a++; if(marked[id]) m++; }
+    else { na++; if(marked[id]) m++; }
+  });
+  document.getElementById('stAns').innerText=a;
+  document.getElementById('stNA').innerText=na;
+  document.getElementById('stMrk').innerText=m;
+  document.getElementById('stNV').innerText=nv;
+}
+
+// ================================================================
+//  LOAD QUESTION
+// ================================================================
+const segTagClass = {GK:'gk',RE:'re',EN:'en',GEO:'sub'};
+const segTagLabel = {GK:'Gen. Knowledge',RE:'Reasoning',EN:'English',GEO:'Subject Knowledge'};
+
+function loadQ() {
+  const q = QB[currentSeg][currentIdx];
+  const id = `${currentSeg}-${currentIdx}`;
+  visited[id] = true;
+
+  // Global Q number
+  const offsets = {GK:1,RE:11,EN:21,GEO:31};
+  const gNum = offsets[currentSeg] + currentIdx;
+
+  document.getElementById('qNum').innerText = `Q.${gNum}`;
+  const tag = document.getElementById('qTag');
+  tag.innerText = segTagLabel[currentSeg];
+  tag.className = `q-tag tag-${segTagClass[currentSeg]}`;
+  document.getElementById('qMark').innerText = '+1 Mark';
+
+  const dir = document.getElementById('qDir');
+  dir.innerHTML = q.dir ? `<div class="q-direction">${q.dir}</div>` : '';
+
+  document.getElementById('qText').innerText = q.q;
+
+  // Build 5-option radio group
+  const optsDiv = document.getElementById('qOpts');
+  optsDiv.innerHTML = '';
+  const labels = ['a','b','c','d','e'];
+
+  q.opts.forEach((opt,i) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (answers[id]===i ? ' selected' : '');
+    div.innerHTML = `
+      <input type="radio" name="moil-opt" id="op${i}" value="${i}" ${answers[id]===i?'checked':''}>
+      <label for="op${i}">(${labels[i]}) ${opt}</label>`;
+    div.addEventListener('click', function(e) {
+      document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+      this.classList.add('selected');
+      this.querySelector('input').checked=true;
+    });
+    optsDiv.appendChild(div);
+  });
+
+  refreshPalette();
+}
+
+// ================================================================
+//  ANSWER ACTIONS
+// ================================================================
+function getSelected() {
+  const r = document.querySelector('input[name="moil-opt"]:checked');
+  return r ? parseInt(r.value) : null;
+}
+
+function saveAndNext()  { saveAns(); goNext(); }
+function markAndNext()  { const id=`${currentSeg}-${currentIdx}`; marked[id]=true; saveAns(); goNext(); }
+function clearResp()    { const id=`${currentSeg}-${currentIdx}`; answers[id]=null; marked[id]=false; loadQ(); }
+function goNext() {
+  if (currentIdx < QB[currentSeg].length-1) { currentIdx++; loadQ(); }
+  else {
+    const order=['GK','RE','EN','GEO'];
+    const ni = order.indexOf(currentSeg)+1;
+    if (ni < order.length) switchSeg(order[ni]);
+  }
+}
+function saveAns() {
+  const sel = getSelected();
+  const id = `${currentSeg}-${currentIdx}`;
+  if (sel !== null) answers[id] = sel;
+}
+
+// ================================================================
+//  SUBMIT
+// ================================================================
+function confirmSubmit() {
+  const total = Object.keys(answers).length;
+  const done  = Object.values(answers).filter(a=>a!==null).length;
+  if (total-done > 0) {
+    if (!confirm(`${total-done} question(s) unanswered.\nSubmit anyway?`)) return;
+  }
+  clearInterval(timerInt);
+  showResults();
+}
+function autoSubmit() { alert("Time's up! Auto-submitting."); showResults(); }
+
+// ================================================================
+//  RESULTS
+// ================================================================
+function showResults() {
+  document.getElementById('examScreen').style.display  = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+  document.getElementById('resName').innerText = userName;
+
+  let total=0, corr=0, wrong=0, skip=0;
+  const segStats = {};
+  ['GK','RE','EN','GEO'].forEach(seg => {
+    segStats[seg] = {corr:0,wrong:0,skip:0,score:0};
+    QB[seg].forEach((q,i) => {
+      const id=`${seg}-${i}`, ua=answers[id];
+      if (ua===null) { skip++; segStats[seg].skip++; }
+      else if (ua===q.ans) {
+        corr++; segStats[seg].corr++;
+        total+=1; segStats[seg].score+=1;
+      } else {
+        wrong++; segStats[seg].wrong++;
+        total-=0.25; segStats[seg].score-=0.25;
+      }
+    });
+  });
+  total=Math.max(0,parseFloat(total.toFixed(2)));
+
+  // Score cards
+  document.getElementById('scoreCards').innerHTML=`
+    <div class="sc-card"><h3>Total Score</h3><div class="val">${total} / 85</div></div>
+    <div class="sc-card"><h3>Correct</h3><div class="val" style="color:var(--success)">${corr}</div></div>
+    <div class="sc-card"><h3>Wrong</h3><div class="val" style="color:var(--danger)">${wrong}</div></div>
+    <div class="sc-card"><h3>Skipped</h3><div class="val" style="color:var(--warning)">${skip}</div></div>
+    <div class="sc-card"><h3>Negative Marks</h3><div class="val" style="color:var(--danger)">−${(wrong*0.25).toFixed(2)}</div></div>`;
+
+  const segNames={GK:'Gen. Knowledge',RE:'Reasoning',EN:'English',GEO:'Subject Knowledge'};
+  const segGrid=document.getElementById('segGrid');
+  segGrid.innerHTML='';
+  ['GK','RE','EN','GEO'].forEach(seg=>{
+    const s=segStats[seg];
+    const div=document.createElement('div');
+    div.className='seg-card';
+    div.innerHTML=`<h4>${segNames[seg]}</h4>
+      <div class="seg-detail"><span>Score:</span><strong>${Math.max(0,s.score.toFixed(2))}</strong></div>
+      <div class="seg-detail"><span>Correct:</span><strong style="color:var(--success)">${s.corr}</strong></div>
+      <div class="seg-detail"><span>Wrong:</span><strong style="color:var(--danger)">${s.wrong}</strong></div>
+      <div class="seg-detail"><span>Skipped:</span><strong style="color:var(--warning)">${s.skip}</strong></div>`;
+    segGrid.appendChild(div);
+  });
+
+  buildAnswerKey();
+}
+
+// ================================================================
+//  ANSWER KEY
+// ================================================================
+function buildAnswerKey() {
+  const cont = document.getElementById('akContent');
+  cont.innerHTML='';
+  const segNames={GK:'Segment I – General Knowledge',RE:'Segment I – Reasoning',
+                  EN:'Segment I – General English',GEO:'Segment II – Subject Knowledge (Geology)'};
+  const offsets={GK:1,RE:11,EN:21,GEO:31};
+  const labels=['a','b','c','d','e'];
+  const tagColors={GK:'#0891b2',RE:'#7c3aed',EN:'#16a34a',GEO:'#c0001a'};
+
+  ['GK','RE','EN','GEO'].forEach(seg=>{
+    const sec=document.createElement('div');
+    sec.className='ak-section';
+    sec.innerHTML=`<h3>${segNames[seg]}</h3>`;
+
+    QB[seg].forEach((q,i)=>{
+      const id=`${seg}-${i}`, ua=answers[id];
+      const gNum=offsets[seg]+i;
+      let cls='skipped', icon='⚠️';
+      if (ua!==null) { cls=(ua===q.ans)?'correct':'incorrect'; icon=(ua===q.ans)?'✅':'❌'; }
+
+      const your = ua!==null ? `(${labels[ua]}) ${q.opts[ua]}` : 'Not Answered';
+      const corA = `(${labels[q.ans]}) ${q.opts[q.ans]}`;
+
+      const item=document.createElement('div');
+      item.className=`ak-item ${cls}`;
+      item.innerHTML=`
+        <div class="ak-hdr">
+          <span class="ak-status">${icon}</span>
+          <span class="ak-qnum">Q.${gNum}</span>
+          <span class="ak-type" style="background:${tagColors[seg]}">${seg==='GEO'?'GEOLOGY':seg}</span>
+          <span class="ak-marks">+1 Mark</span>
+        </div>
+        <div class="ak-q">${q.q}</div>
+        <div class="ak-ans-row">
+          <div class="ak-box ak-yours"><strong>Your Answer:</strong><br>${your}</div>
+          <div class="ak-box ak-correct"><strong>Correct Answer:</strong><br>${corA}</div>
+        </div>`;
+      sec.appendChild(item);
+    });
+    cont.appendChild(sec);
+  });
+}
+
+// ================================================================
+window.addEventListener('beforeunload', e => {
+  if (document.getElementById('examScreen').style.display==='block') {
+    e.preventDefault(); e.returnValue='';
+  }
+});
+</script>
+</body>
+</html>
